@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this live Blackwell GB10 FP64-on-BF16 RNS + ss2=5 FMM software, proofs, or OMSC01 capsule, please cite it as below."
+title: "Live 48-SM Blackwell GB10 (SM121) Execution of 0-ULP FP64-on-BF16 HMMA.16816 GEMM and ss2=5 Eisenstein Fast Matrix Multiplication in Pure Seeded Omega"
+authors:
+  - family-names: "Stapleton"
+    given-names: "M. Drake"
+    orcid: "https://orcid.org/0009-0002-6890-7111"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: "Apache-2.0 WITH LLVM-exception"
+repository-code: "https://github.com/drakestapleton/omega-fmm"

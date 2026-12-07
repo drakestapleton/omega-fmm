@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "title": "Live 48-SM Blackwell GB10 (SM121) Execution of 0-ULP FP64-on-BF16 HMMA.16816 GEMM and ss2=5 Eisenstein Fast Matrix Multiplication in Pure Seeded Omega",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "description": "Live 48-SM NVIDIA Blackwell GB10 (SM121) silicon execution of 0-ULP IEEE-754 binary64 (FP64) GEMM on BF16 HMMA.16816 tensor cores via 17-prime Eisenstein-splitting RNS (FP64_17P, M_17 > 2^122.5, K_max=1165) and live ss2=5 Eisenstein FMM, implemented 100% in pure seeded Omega (OM-2) over a zero-NVIDIA userspace VFIO v6 driver (NVIDIA_MODS=0, XID_DELTA=0, scope=FULL_WORKLOAD_GPU_PASS). Achieves 1.48 TF/s effective FP64 HMMA (1.00 TF/s end-to-end) with 0 ULP at 2048x1024x2048 (24.10x end-to-end / 35.46x HMMA speedup over native SM121 DFMA), 0 ULP vs 8.82e18 ULP catastrophic cancellation at 1024x1024x1024 (21.17x speedup), and 1.25x HMMA speedup on live ss2=5 Eisenstein FMM at B=512 (0 ULP across 1,048,576 entries). Backed by 74 standalone Lean 4.36.0 theorems (16 broken-model negative controls, 0 sorry, 0 native_decide, standard core axioms only), 8/8 nvdisasm-clean SM121 SASS kernels, and a bit-exact cross-platform 672-byte OMSC01 capsule (X0=0x284cd3e58ee39435, ROOT=0x374ad113baf0f2bb).",
+    "creators": [
+      {
+        "name": "Stapleton, M. Drake",
+        "affiliation": "AienOS / Omega Principia",
+        "orcid": "0009-0002-6890-7111"
+      }
+    ],
+    "keywords": [
+      "Blackwell GB10",
+      "SM121",
+      "FP64 on BF16",
+      "HMMA.16816",
+      "Residue Number System",
+      "Eisenstein Fast Matrix Multiplication",
+      "Zero-ULP GEMM",
+      "Lean 4",
+      "Pure Seeded Omega",
+      "OMSC01"
+    ],
+    "license": "apache-2.0",
+    "version": "1.0.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/drakestapleton/omega-fmm",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://interplane.io/drakestapleton/omega-fmm",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      },
+      {
+        "identifier": "10.5281/zenodo.24807457",
+        "relation": "references",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24804634",
+        "relation": "references",
+        "scheme": "doi"
+      }
+    ]
+  }
+}

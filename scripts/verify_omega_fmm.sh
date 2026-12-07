@@ -33,7 +33,7 @@ assert all(int(r["omega_rank"]) < int(r["lille_live_rank"]) for r in rows)
 print(f"PASS: fmm-schema.json valid JSON; 71/71 unbeaten Lille schemes (-{total_saved} mults)")
 PYEOF
 
-echo "=== [3/5] Verify All 43 OMSC01 Capsules (paper/*.omp) ==="
+echo "=== [3/5] Verify All 44 OMSC01 Capsules (paper/*.omp) ==="
 INSPECTOR="${OMEGA_INSPECTOR:-$(command -v omega-inspector || echo "$HOME/.local/bin/omega-inspector")}"
 if [ -x "$INSPECTOR" ]; then
   OK=0
