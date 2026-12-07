@@ -27,7 +27,7 @@ Study 1 showed that coordinate-dependent $\le 1{,}000$-equation sub-box rules sc
    - **Rule v3-Local** (direct 0-col contradiction from Rules 0–2): `0/359` blocked, `0/43` false flags (confirming the obstruction is non-local inside the dense 3-core).
    - **Rule v3-Core3** (100% coordinate-free exact 3-core contraction + exact 3-core dual solve): **`359/359`** blocked certified (including `20/20` $S_4^3$-relabeled and `2/2` split-cliff `S_blocked`), **`0/43`** false flags on liftable controls, **`0`** invalid certificates.
    - **Lean 4 (`proofs/Matmul4x4CliffAndCoreLaw.lean`):** **8/8 theorems PASS** (`0 sorry`, `0 native_decide`, standard core axioms `[propext, Quot.sound]` / empty only), formally proving exactness of degree-1/degree-2 contraction, both flip-cliff and merge-cliff forced partial mod-4 sign-conflict laws, and 2 broken-model negative controls.
-   - **Live Driverless Blackwell GB10 SM121 (`spark_full_collider`):** Executed **`230.897 TFLOPs`** of real `at47` NVFP4 `E2M1` 2:4 sparse tensor contractions across 48 SMs / 384 warps / 12,288 threads (`OMMA.SF.SP.168128`, L0-I-cache-resident `64×` unroll), passing Stage B 3-arm live silicon controls (`pos=0xc4000000`, `neg=0x46000000`, `zero=0x00000000`, `sentinel=0x04f4f403`, `fault=0x00000000`) and hitting **`998.148 TFLOP/s` peak (`0.9981 PFLOP/s` = `99.81%` of the GB10 physical 1-PFLOP NVFP4 sparse spec)** with `scope=FULL_WORKLOAD_GPU_PASS`, `nvidia_mods=0`, and `XID_DELTA=0`.
+   - **Live Driverless Blackwell GB10 SM121 (`spark_full_collider`):** Executed **`230.897 TFLOPs`** of real `at47` NVFP4 `E2M1` 2:4 sparse tensor contractions (`workload_kind=gemm`, `tiles=8192`, `payload_bytes=524288`) across 48 SMs / 384 warps / 12,288 threads (`OMMA.SF.SP.168128`, L0-I-cache-resident `64×` unroll), passing Stage B 3-arm live silicon controls (`pos=0xc4000000`, `neg=0x46000000`, `zero=0x00000000`, `sentinel=0x04f4f403`, `fault=0x00000000`) and hitting **`998.148 TFLOP/s` peak (`0.9981 PFLOP/s` = `99.81%` of the GB10 physical 1-PFLOP NVFP4 sparse spec)** with `scope=FULL_WORKLOAD_GPU_PASS`, `nvidia_mods=0`, and `XID_DELTA=0`.
 
 ---
 
@@ -74,7 +74,7 @@ Receipt saved to [`experiments/matmul4x4_obstruction/spark_1pflop_receipt.txt`](
   - `iters=4096` (`10` runs, `32.985 TFLOPs`): `min=895.361`, `med=980.148`, **`peak=998.148 TFLOP/s`** (`best_dt_us=3304`)
   - `iters=8192` (`10` runs, `65.970 TFLOPs`): `min=956.425`, `med=972.668`, `peak=985.786 TFLOP/s` (`best_dt_us=6692`)
   - `iters=16384` (`10` runs, `131.941 TFLOPs`): `min=985.373`, `med=987.264`, `peak=994.464 TFLOP/s` (`best_dt_us=13267`)
-- **Summary:** `scope=FULL_WORKLOAD_GPU_PASS`, **`peak_sm121_tflops=998.148` (`0.9981 PFLOP/s` = `99.81%` of GB10 1-PFLOP NVFP4 sparse spec)**, `total_tflops_executed=230.897`, `fault=0x00000000`, `XID_DELTA=0`.
+- **Summary:** `scope=FULL_WORKLOAD_GPU_PASS`, `workload_kind=gemm`, `tiles=8192`, `payload_bytes=524288`, **`peak_sm121_tflops=998.148` (`0.9981 PFLOP/s` = `99.81%` of GB10 1-PFLOP NVFP4 sparse spec)**, `total_tflops_executed=230.897`, `fault=0x00000000`, `XID_DELTA=0`.
 - **Honest audit note:** An earlier `256×`-unrolled sweep executed `923.589 TFLOPs` at `992.668 TFLOP/s` (L0 I-cache spill), and a `96`-CTA test ran in identical wall time (`3,327 us`) as `48` CTAs (holder clamps at `48` CTAs) so that arm was discarded immediately to prevent FLOP double-counting.
 
 ---
@@ -101,7 +101,7 @@ Frozen SHA-256 (`experiments/matmul4x4_obstruction/frozen_rule_v3.sha256`):
   - `[PROBE_AT47_2PLUS_R49[0]] rc=10 OUTCOME=BLOCKED rank=49 mod2_err=0 lam_wt=678 lam_T_J_errs=0 lam_T_r2=1`
 
 ### Lean 4 Formal Verification (`proofs/Matmul4x4CliffAndCoreLaw.lean`)
-Verified with Lean `4.32.2` (`lean`), **`0 sorry`**, **`0 native_decide`**, standard core axioms only:
+Verified with Lean `4.32.2` (`lean`), `sorry_count: 0`, `native_decide_count: 0`, `axioms: [propext, Quot.sound]` (`[]` axiom-free on `neg_ctrl_deg2_drop_loses_unsat`), broken-model negative controls refuted (`2/2 PASS`):
 1. `unit_prop_col_deg1_exact` — `[propext, Quot.sound]`
 2. `equiv_merge_col_deg2_exact` — `[propext, Quot.sound]`
 3. `mod4_pm_aligned_flip_preserves_lift` — `[propext]`
