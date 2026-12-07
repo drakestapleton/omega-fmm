@@ -319,7 +319,7 @@ case "$cmd" in
     echo "LEAN4_V2_GATE: PASS (8/8 theorems, 0 sorry, 0 native_decide)"
     ;;
   spark_full_collider)
-    SPARK_HOST="${SPARK_HOST:-192.168.1.108}"
+    SPARK_HOST="${SPARK_HOST:-spark}"
     echo "=== SPARK FULL-APU GB10 SM121 1-PFLOP COLLIDER ==="
     ssh -o ConnectTimeout=8 "$SPARK_HOST" 'mkdir -p /tmp/matmul4x4_v2_spark'
     scp -q -o ConnectTimeout=8 "$ROOT/src/omsci_matmul4x4_sm121_1pflop.om" "$SPARK_HOST:/tmp/matmul4x4_v2_spark/"

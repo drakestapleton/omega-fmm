@@ -68,7 +68,7 @@ Commands: `sh scripts/test_matmul4x4_obstruction.sh split_cliff`, `cliff_hunt`, 
 ## Phase 4: Live Blackwell GB10 SM121 Collider (`spark_full_collider`)
 
 Receipt saved to [`experiments/matmul4x4_obstruction/spark_1pflop_receipt.txt`](file://experiments/matmul4x4_obstruction/spark_1pflop_receipt.txt).
-- **Host / Driver:** DGX Spark GB10 (`192.168.1.108`), persistent OOM-safe 8-GiB driverless VFIO holder (`omega-vfio-compute-32g-v3`, PID `105072`, `/tmp/omega_vfio_kern.shm`), **`nvidia_mods=0`**, **`XID_BEFORE=0`**, **`XID_AFTER=0`**, **`XID_DELTA=0`**, `~/handoffs/BOARD.md` `CLAIM`/`RELEASE` posted cleanly.
+- **Host / Driver:** DGX Spark GB10 (`<spark-host>`), persistent OOM-safe 8-GiB driverless VFIO holder (`omega-vfio-compute-32g-v3`, PID `105072`, `/tmp/omega_vfio_kern.shm`), **`nvidia_mods=0`**, **`XID_BEFORE=0`**, **`XID_AFTER=0`**, **`XID_DELTA=0`**, GPU coordination board `CLAIM`/`RELEASE` posted cleanly.
 - **Stage B (3-arm live silicon controls on real `at47` NVFP4 `E2M1` tiles):** `PASS` (`pos_f32_hex=0xc4000000`, `neg_f32_hex=0x46000000` opposite sign, `zero_f32_hex=0x00000000`, `sentinel=0x04f4f403`, `fault=0x00000000`).
 - **Stage C (`48` SMs, `384` warps, `12,288` threads, L0-I-cache-resident `64×` unrolled `OMMA.SF.SP.168128`, `FLOPS_PER_ITER=805,306,368`):**
   - `iters=4096` (`10` runs, `32.985 TFLOPs`): `min=895.361`, `med=980.148`, **`peak=998.148 TFLOP/s`** (`best_dt_us=3304`)
