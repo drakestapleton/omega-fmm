@@ -67,7 +67,7 @@ Commands: `sh scripts/test_matmul4x4_obstruction.sh split_cliff`, `cliff_hunt`, 
 
 ## Phase 4: Live Blackwell GB10 SM121 Collider (`spark_full_collider`)
 
-Receipt saved to [`experiments/matmul4x4_obstruction/spark_1pflop_receipt.txt`](file:///Users/drakestapleton/workspace/omega-principia/experiments/matmul4x4_obstruction/spark_1pflop_receipt.txt).
+Receipt saved to [`experiments/matmul4x4_obstruction/spark_1pflop_receipt.txt`](file://experiments/matmul4x4_obstruction/spark_1pflop_receipt.txt).
 - **Host / Driver:** DGX Spark GB10 (`192.168.1.108`), persistent OOM-safe 8-GiB driverless VFIO holder (`omega-vfio-compute-32g-v3`, PID `105072`, `/tmp/omega_vfio_kern.shm`), **`nvidia_mods=0`**, **`XID_BEFORE=0`**, **`XID_AFTER=0`**, **`XID_DELTA=0`**, `~/handoffs/BOARD.md` `CLAIM`/`RELEASE` posted cleanly.
 - **Stage B (3-arm live silicon controls on real `at47` NVFP4 `E2M1` tiles):** `PASS` (`pos_f32_hex=0xc4000000`, `neg_f32_hex=0x46000000` opposite sign, `zero_f32_hex=0x00000000`, `sentinel=0x04f4f403`, `fault=0x00000000`).
 - **Stage C (`48` SMs, `384` warps, `12,288` threads, L0-I-cache-resident `64×` unrolled `OMMA.SF.SP.168128`, `FLOPS_PER_ITER=805,306,368`):**
@@ -101,7 +101,7 @@ Frozen SHA-256 (`experiments/matmul4x4_obstruction/frozen_rule_v3.sha256`):
   - `[PROBE_AT47_2PLUS_R49[0]] rc=10 OUTCOME=BLOCKED rank=49 mod2_err=0 lam_wt=678 lam_T_J_errs=0 lam_T_r2=1`
 
 ### Lean 4 Formal Verification (`proofs/Matmul4x4CliffAndCoreLaw.lean`)
-Verified with Lean `4.32.2` (`/Users/drakestapleton/.local/bin/lean`), **`0 sorry`**, **`0 native_decide`**, standard core axioms only:
+Verified with Lean `4.32.2` (`lean`), **`0 sorry`**, **`0 native_decide`**, standard core axioms only:
 1. `unit_prop_col_deg1_exact` — `[propext, Quot.sound]`
 2. `equiv_merge_col_deg2_exact` — `[propext, Quot.sound]`
 3. `mod4_pm_aligned_flip_preserves_lift` — `[propext]`

@@ -1,6 +1,6 @@
 === GB10_WAVE2_RECEIPT ===
 TIMESTAMP_UTC=2026-12-02T05:19:52Z
- 105072 Ss    1.7    13:52:01 /home/drakestapleton/work/omega-1b-qa/bin/omega-vfio-compute-32g-v3 8 -h
+ 105072 Ss    1.7    13:52:01 ~/work/omega-1b-qa/bin/omega-vfio-compute-32g-v3 8 -h
 DMESG_BEFORE lines=2973 XID0=0
 --- HMMA_4x5x5_WR258 ---
 GB10_HMMA_FMM_EXACT_VERIFIER shape=4x5x5 R=76 gemm=512x32x80
