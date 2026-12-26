@@ -32,7 +32,7 @@ sh scripts/verify_omega_fmm.sh
 ```
 
 This standalone script verifies:
-1. Canonical `Apache-2.0 WITH LLVM-exception` `LICENSE` digest (`c4cdd93a...`) and zero C/C++/CUDA files (`.c`/`.h`/`.cu`).
+1. [MIT License](LICENSE) file and zero C/C++/CUDA files (`.c`/`.h`/`.cu`).
 2. JSON integrity of `fmm-schema.json` and all 71 unbeaten rows (`-3,336` mults) in `lille_71_world_records.csv`.
 3. Cryptographic integrity of all **44 / 44** `OMSC01` capsules (`paper/*.omp`) via `omega-inspector verify-capsule`.
 4. Static hazard scan (`omega-inspector scan --strict`, `rc=0 CLEAN`) and live native compilation + execution of `experiments/impact_pack_2026/verify_fmm_brent_gemm.om` (**`28,719,360` exact integer Brent equations**, `bad=0`, `2/2` tamper negative controls caught, plus `256x64x512` exact GEMM spec).
@@ -109,4 +109,4 @@ Standalone zero-Mathlib Lean 4 proofs in `proofs/` (`proofs/OmegaRnsFp64OnBf16Hm
 
 ## License & Author
 - **Author:** M. Drake Stapleton (ORCID [0009-0002-6890-7111](https://orcid.org/0009-0002-6890-7111))
-- **License:** `Apache-2.0 WITH LLVM-exception` (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
+- **License:** [MIT License](LICENSE) (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).

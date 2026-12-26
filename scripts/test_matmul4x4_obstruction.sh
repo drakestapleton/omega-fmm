@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # scripts/test_matmul4x4_obstruction.sh -- Pure OM-2 test driver for 4x4 matmul local obstruction study
 set -eu
 

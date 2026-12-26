@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+SPDX-License-Identifier: MIT
 experiments/overnight_1pflop_fmm/verify_fmm_standalone.py
 
 Zero-dependency standalone exact algebraic + straight-line DAG verifier for
